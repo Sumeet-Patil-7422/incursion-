@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallScan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e1e3e">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,sans-serif;background:#f4f3ee;color:#0e1e3e}
+header{background:#0e1e3e;color:#fff;padding:14px 16px}header b{font-size:22px}#status{font-size:13px;opacity:.85}
+main{max-width:520px;margin:auto;padding:16px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}label{display:block;margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:17px;border:2px solid #c9ccd6;border-radius:8px}
+button,.btn{display:block;width:100%;padding:14px;margin-top:12px;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#0e1e3e;color:#fff;text-align:center;cursor:pointer}
+#preview{max-width:100%;margin-top:10px;border-radius:8px}#result{display:none;color:#fff}
+.MATCH{background:#aa1e37!important}.NEAR{background:#f2bd2c!important;color:#0e1e3e!important}.NOT{background:#59616f!important}
+.UNREAD{background:#59616f!important}#verdict{font-size:30px;font-weight:800}table{width:100%;font-size:14px;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #ddd}
+</style></head><body>
+<header><b>RecallScan</b><div id="status">Loading…</div></header><main>
+<section><label for="lang">Voice language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></section>
+<section><h2>1. Scan pack</h2><label class="btn" for="photo">Take or upload photo</label><input id="photo" type="file" accept="image/*" capture="environment" hidden><img id="preview" alt=""><div id="ocr"></div></section>
+<section><h2>2. Confirm details</h2><label for="product">Product</label><input id="product"><label for="batch">Batch number</label><input id="batch" autocapitalize="characters"><label for="expiry">Expiry (MM/YYYY)</label><input id="expiry"><button id="check">Check</button></section>
+<section id="result"><div id="verdict"></div><p id="advice"></p><p id="detail"></p><button id="speak">Play voice</button></section>
+<section><h2>Log</h2><table id="log"></table><button id="export">Export CSV</button></section>
+</main><script src="vendor/tesseract.min.js"></script><script src="match.js"></script><script src="app.js"></script></body></html>
