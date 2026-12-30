@@ -37,7 +37,7 @@ $('photo').onchange = async e => {
     worker = worker || await Tesseract.createWorker('eng', 1, { workerPath: at('vendor/worker.min.js'), corePath: at('vendor/core'), langPath: at('vendor/lang') });
     const { data: { text } } = await worker.recognize(file);
     const b = text.match(/(?:B\.?\s*No|Batch(?:\s*No)?|LOT)\s*[.:\-]*\s*([A-Z0-9][A-Z0-9\-\/]{2,})/i);
-    const x = text.match(/EXP(?:IRY)?(?:\s*DATE)?\s*[.:\-]*\s*(\d{1,2}\s*[\/.\-]\s*\d{2,4})/i);
+    const x = text.match(/EXP(?:IRY)?(?:\s*DATE)?\s*[.:\-]*\s*((?:\d{1,2}|[A-Z]{3,9})\s*[\/.\-]\s*\d{2,4})/i);
     const line = text.split('\n').find(l => /\d+\s*mg|tablets|capsules|syrup|injection/i.test(l));
     $('batch').value = b ? b[1] : ''; $('expiry').value = x ? x[1] : ''; $('product').value = line ? line.trim() : '';
     $('ocr').textContent = 'Check every field against the pack, then press Check.';

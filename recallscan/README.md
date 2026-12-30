@@ -20,7 +20,7 @@ Then change V in sw.js (v1 to v2) so phones pick up the new data.
 HTML, JavaScript, Tesseract.js (on-device OCR), JSON ledger with fuzzy matching, Web Speech API, service worker; Python and pdfplumber for parsing.
 
 ## Limitations
-- ledger.json ships with SYNTHETIC demo data.
+- ledger.json holds 4 rows typed from the CDSCO NSQ portal (NOV-2026) and 2 SYNTHETIC demo rows. It is a sample, not the full alert list.
 - The parser has not been validated on real CDSCO PDFs.
 - OCR is English only and weak on embossed or dot-matrix print; confirm every field.
 - Hindi and Marathi voice depend on voices installed on the phone.

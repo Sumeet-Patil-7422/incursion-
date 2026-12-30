@@ -13,7 +13,9 @@ function distance(a, b) {
 }
 const words = s => (s || '').toLowerCase().match(/[a-z]{4,}|\d+/g) || [];
 const sameProduct = (a, b) => { const x = words(a), y = new Set(words(b)); return x.length > 0 && x.filter(w => y.has(w)).length / x.length >= 0.5; };
-const month = s => { const m = (s || '').match(/(\d{1,2})\s*[\/.-]\s*(\d{2,4})\s*$/); return m ? `${+m[1]}/${m[2].slice(-2)}` : ''; };
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+// accepts 05/2029 and May-2029
+const month = s => { const m = (s || '').trim().toLowerCase().match(/(\d{1,2}|[a-z]{3,9})\s*[\/.\- ]\s*(\d{4}|\d{2})$/); if (!m) return ''; const n = +m[1] || MONTHS.indexOf(m[1].slice(0, 3)) + 1; return n ? `${n}/${m[2].slice(-2)}` : ''; };
 
 function check(q, ledger) {
   const b = norm(q.batch);

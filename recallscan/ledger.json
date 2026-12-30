@@ -1,4 +1,48 @@
-{"label":"SYNTHETIC DEMO DATA","updated":"2026-12-30","records":[
-{"product":"Demomol Paracetamol Tablets 500 mg","maker":"Example Labs (fictional)","batch":"DM2041","expiry":"08/2027","source":"SYNTHETIC"},
-{"product":"Testcillin Amoxicillin Capsules 250 mg","maker":"Sample Pharma (fictional)","batch":"TC8815","expiry":"03/2028","source":"SYNTHETIC"}
-]}
+{
+ "label": "CDSCO NOV-2026 sample + synthetic demo",
+ "updated": "2026-12-30",
+ "records": [
+  {
+   "product": "Demomol Paracetamol Tablets 500 mg",
+   "maker": "Example Labs (fictional)",
+   "batch": "DM2041",
+   "expiry": "08/2027",
+   "source": "SYNTHETIC"
+  },
+  {
+   "product": "Testcillin Amoxicillin Capsules 250 mg",
+   "maker": "Sample Pharma (fictional)",
+   "batch": "TC8815",
+   "expiry": "03/2028",
+   "source": "SYNTHETIC"
+  },
+  {
+   "product": "Shulagna Tablet",
+   "maker": "Dynamic Remedies Pvt. Ltd., Satara",
+   "batch": "PSV-02/26",
+   "expiry": "May-2029",
+   "source": "CDSCO NSQ NOV-2026 (State Lab)"
+  },
+  {
+   "product": "Ramipril Tablets IP (Cardace 5)",
+   "maker": "Sanofi India Ltd., Goa",
+   "batch": "4NG022",
+   "expiry": "Sep-2027",
+   "source": "CDSCO NSQ NOV-2026 (State Lab)"
+  },
+  {
+   "product": "Ramipril Tablets IP (Ramigo-2.5)",
+   "maker": "Pure & Cure Healthcare Pvt. Ltd., Haridwar",
+   "batch": "ANE01AUB",
+   "expiry": "Jan-2028",
+   "source": "CDSCO NSQ NOV-2026 (State Lab)"
+  },
+  {
+   "product": "Amoxycillin and Potassium Clavulanate Tablets IP",
+   "maker": "Bajaj Formulations, Roorkee",
+   "batch": "B25L012A",
+   "expiry": "May-2027",
+   "source": "CDSCO NSQ NOV-2026 (State Lab)"
+  }
+ ]
+}

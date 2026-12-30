@@ -1,5 +1,5 @@
 // Change the version after editing any file or ledger.json
-const V = 'recallscan-v1';
+const V = 'recallscan-v2';
 const FILES = ['./','index.html','match.js','app.js','ledger.json','manifest.json','icon.png',
  'vendor/tesseract.min.js','vendor/worker.min.js','vendor/lang/eng.traineddata.gz',
  'vendor/core/tesseract-core-lstm.wasm.js','vendor/core/tesseract-core-simd-lstm.wasm.js'];
