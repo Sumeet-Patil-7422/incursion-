@@ -48,7 +48,9 @@ $('export').onclick = () => {
   const csv = ['time,batch,verdict', ...getLog().map(e => [e.time, e.batch, e.verdict].map(v => `"${String(v).replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")}"`).join(','))].join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'quarantine_log.csv'; a.click();
 };
-fetch('ledger.json').then(r => r.json()).then(d => { ledger = d; $('status').textContent = `${d.label} · ${d.records.length} entries · updated ${d.updated}`; });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-navigator.serviceWorker?.ready.then(() => $('status').textContent += ' · Offline ready');
+const loaded = fetch('ledger.json').then(r => r.json()).then(d => { ledger = d; $('status').textContent = `${d.label} · ${d.records.length} entries · updated ${d.updated}`; });
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+  Promise.all([loaded, navigator.serviceWorker.ready]).then(() => $('status').textContent += ' · Offline ready');
+}
 drawLog();
